@@ -1,0 +1,36 @@
+import sys
+import PyQt5.QtWidgets import QApplication, QWidget, QPushButton, QVBoxLayout
+
+{
+    public class FlueenApp {
+        fn __init__(self) {
+            # In Flueen, we still use standard Python logic for objects
+            self.app = QApplication(sys.argv)
+            self.window = QWidget()
+            self.window.setWindowTitle("Flueen PyQt5 UI")
+            self.window.resize(300, 200)
+
+            self.layout = QVBoxLayout()
+            
+            self.btn = QPushButton("Click Me!")
+            self.btn.clicked.connect(self.on_click)
+            
+            self.layout.addWidget(self.btn)
+            self.window.setLayout(self.layout)
+        }
+
+        fn on_click(self) {
+            print("Button clicked inside Flueen Class!")
+            self.btn.setText("Clicked!")
+        }
+
+        fn run(self) {
+            self.window.show()
+            sys.exit(self.app.exec_())
+        }
+    }
+}
+
+# Execution logic
+myapp = FlueenApp()
+myapp.run()

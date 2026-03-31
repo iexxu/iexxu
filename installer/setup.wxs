@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="3B72CDF1-50CD-49AA-BAD4-96E4080F8B2A" UpgradeCode="827D2E8E-6F03-4A5B-931E-BDF7C98C3502" Version="1.0.0.0" Language="1033" Name="Iexxu Programming Language" Manufacturer="Iexxu and Zohan Haque">
+    <Package InstallerVersion="200" InstallScope="perMachine" InstallPrivileges="elevated" Compressed="yes" Manufacturer="Iexxu And Zohan Haque" />
+
+    <Media EmbedCab="yes" Cabinet="media1.cab" Id="1" />
+    <Icon Id="MyIcon" SourceFile="Icon.ico" />
+    <WixVariable Id="WixUIDialogBmp" Value="Wiz.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="Head.bmp" />
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+
+    <Property Id="ARPPRODUCTICON" Value="MyIcon" />
+    <Property Id="WIXUI_INSTALLDIR" Value="MyAppFolder" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="MyAppFolder" Name="iexxu">
+          <Directory Id="iexxu_subdir" Name="iexxu" />
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <ComponentGroup Id="RemoveFolders">
+      <ComponentRef Id="Remove.ProgramFiles64Folder" />
+    </ComponentGroup>
+
+    <ComponentGroup Id="Iexxu">
+      <ComponentRef Id="CId1DA9F867" />
+      <ComponentRef Id="CId497A30AE" />
+      <ComponentRef Id="CId4E0C2150" />
+      <ComponentRef Id="CId87513A23" />
+    </ComponentGroup>
+
+    <Feature Id="ProductFeature" Title="MainFeature" Description="The Main feature for Iexxu Language">
+      <ComponentGroupRef Id="RemoveFolders" />
+      <ComponentGroupRef Id="Iexxu" />
+    </Feature>
+
+    <UIRef Id="WixUI_InstallDir" />
+
+    <DirectoryRef Id="ProgramFiles64Folder">
+      <Component Id="Remove.ProgramFiles64Folder" Guid="52BCA426-BCB1-41BB-A06F-E7194392928D" Win64="yes">
+        <RemoveFolder Id="ProgramFiles64Folder" On="uninstall" />
+        <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]" Type="string" Value="" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="MyAppFolder">
+      <Component Id="CId497A30AE" Guid="1026BD3C-B9E9-4488-86A8-EF33B927363B" Win64="yes">
+        <File Id="FId5654C8B8" Name="iexxu.cmd" Source="C:\Users\zohan\OneDrive\Desktop\iexxu\iexxu.cmd" KeyPath="yes" />
+        <Environment Id="PATH" Name="PATH" Value="[MyAppFolder]" Permanent="no" Part="last" Action="set" System="yes" />
+      </Component>
+
+      <Component Id="CId4E0C2150" Guid="8D5EDF49-E7FB-49DD-841B-785700028C11" Win64="yes">
+        <File Id="FIdC84133DC" Name="example.fu" Source="C:\Users\zohan\OneDrive\Desktop\iexxu\example.fu" />
+      </Component>
+
+      <Component Id="CId1DA9F867" Guid="5CD9077F-5409-4CF2-9C58-A5D3C37F63A7" Win64="yes">
+        <File Id="FId91D5AEDA" Name="interp.py" Source="C:\Users\zohan\OneDrive\Desktop\iexxu\interp.py" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="iexxu_subdir">
+      <Component Id="CId87513A23" Guid="A208FCFF-68A8-430B-B6DB-F15DB4127C25" Win64="yes">
+        <File Id="FIdC79C2C36" Name="iexxu.py" Source="C:\Users\zohan\OneDrive\Desktop\iexxu\iexxu\iexxu.py" />
+      </Component>
+    </DirectoryRef>
+
+  </Product>
+</Wix>

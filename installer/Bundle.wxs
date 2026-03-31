@@ -1,0 +1,10 @@
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+  <Bundle UpgradeCode="02F2A382-058E-4572-BD59-90886C8E059D" Compressed="yes" Manufacturer="Iexxu" Name="Iexxu Installer Package" Version="1.0.0.0">
+    <Chain>
+      <MsiPackage SourceFile="WixPieOutput\IexxuInstaller.msi" />
+    </Chain>
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense">
+      <bal:WixStandardBootstrapperApplication LicenseFile="License.rtf" LogoFile="BundleIcon.png" />
+    </BootstrapperApplicationRef>
+  </Bundle>
+</Wix>
